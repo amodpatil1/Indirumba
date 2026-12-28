@@ -1,6 +1,6 @@
 # Indirumba — System Requirements Specification
 
-Version: 1.0  
+Version: 1.1  
 Date: 2026-12-28  
 Status: Scope baseline approved; quantitative simulation targets proposed for validation. No implementation or acceptance tests have yet been completed.
 
@@ -15,7 +15,7 @@ As a warehouse cleaner, I want a robot to autonomously sweep, vacuum and mop acc
 ## 2. Approved scope
 
 - Normal-sized robot; no low-profile chassis or under-pallet traversal requirement.
-- Indoor warehouse with aisles, storage racks, pallets, machinery, walls and representative moving obstacles.
+- Use the existing [Open Robotics Warehouse](https://app.gazebosim.org/OpenRobotics/fuel/models/Warehouse) from Gazebo Fuel as the common simulation environment from the initial integration onward. Perform all simulator-based tests directly in that warehouse using configured starting poses and scenarios; no separate test world or dedicated testing area is required. Add representative obstacles, cleaning zones and a virtual dock as needed. Verify asset provenance, collision geometry and Fortress compatibility; exact asset revision remains TBD.
 - Sweeping, vacuuming and mopping as distinct simulated cleaning modes.
 - User-configurable mission schedules; no default cleaning intervals and no automatic scheduled mission until a valid schedule is configured.
 - Automatic docking, virtual battery charging and resumption of eligible interrupted missions.
@@ -43,7 +43,7 @@ Every requirement below applies to the simulated system. All verification status
 
 | ID | Requirement (shall) | Priority | Acceptance criterion / test ID |
 |---|---|---|---|
-| IR-FR-001 | Provide a normal-sized simulated robot with valid geometry, motion model, wheel joints, collision bodies and sensor frames. | Must | Model spawns stably, drives and turns in a small test world; independent pose and TF observations agree. AT-01 |
+| IR-FR-001 | Provide a normal-sized simulated robot with valid geometry, motion model, wheel joints, collision bodies and sensor frames. | Must | Model spawns stably, drives and turns in the Gazebo Warehouse at configured initial poses and conditions; independent pose and TF observations agree. AT-01 |
 | IR-FR-002 | Build and save an indoor occupancy map from simulated sensor data. | Must | Map a defined warehouse fixture and reload the saved map; report unmapped areas. AT-02 |
 | IR-FR-003 | Estimate and monitor robot pose relative to the map. | Must | Localize in known map against independent simulation ground truth; invalidate navigation when pose is unavailable or untrustworthy. AT-03 |
 | IR-FR-004 | Navigate autonomously to reachable goals using collision-aware planning and control. | Must | Reach configured goals in open aisles and around fixed obstacles within approved position/time tolerances without forbidden contacts. AT-04 |
@@ -84,13 +84,13 @@ The following are proposed engineering test targets or policies, not user-specif
 - Robot dimensions, turning clearance, tool width and safe speed limits are TBD pending candidate model inspection and measured stopping behavior; do not reuse the previous low-profile dimensions.
 - Localization and goal tolerance, command freshness and braking margin, docking alignment tolerance, battery consumption rates, thresholds, fluid use and test timeouts shall be configured and baselined using representative simulation tests before acceptance.
 - Simulated time drives missions, schedules and battery/charging. Pause must not advance schedule. Backward clock jumps invalidate current timing state and require explicit recovery; missed due events must not launch an uncontrolled backlog.
-- Initial safety tests use controlled fixtures and known obstacle scenarios; validate independent contact recording with a deliberate isolated negative-control collision before trusting zero-contact evidence. Real-world collision prevention and certification are outside scope.
+- Initial safety tests use configured scenarios directly in the Gazebo Warehouse, including unobstructed motion and known obstacles with sufficient stopping reserve; validate independent contact recording with a deliberate isolated negative-control collision before trusting zero-contact evidence. Real-world collision prevention and certification are outside scope.
 - Map and sensor observations must not secretly use ground-truth pose for autonomy claims. Ground truth may be used for independent measurement or explicitly labeled initial test fixtures.
 - Proposed reproducibility rule: repeat critical movement and docking scenarios with seeds 1, 2 and 3; no averaging away a failure or claiming pass without required evidence.
 
 ## 7. Requirement changes and traceability
 
-The previous low-profile design and dedicated under-pallet cleaning requirements are retired. Inaccessible areas are handled by IR-FR-015. Previous fixed two-/three-day defaults are retired and replaced by IR-FR-011. The vacuum-before-mop precaution is retained as a derived engineering requirement. Autonomous docking and virtual charging are now in scope, replacing readiness-only flags.
+Version 1.1 adopts the Gazebo Warehouse as the common simulation environment and replaces the separate small-world / dedicated testing-area assumption. The previous low-profile design and dedicated under-pallet cleaning requirements are retired. Inaccessible areas are handled by IR-FR-015. Previous fixed two-/three-day defaults are retired and replaced by IR-FR-011. The vacuum-before-mop precaution is retained as a derived engineering requirement. Autonomous docking and virtual charging are now in scope, replacing readiness-only flags.
 
 Priorities identify required features, not implementation order: stabilize simulation and safe motion before mapping/navigation, then coverage, virtual cleaning, scheduling and docking integration. Acceptance tests AT-01 through AT-25 are planned, not executed. Maintain a separate detailed test plan and traceability matrix in the next stages.
 
