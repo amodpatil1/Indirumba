@@ -1,16 +1,16 @@
 # Indirumba — Verification and Acceptance Test Plan
 
-Version: 0.2 (review draft) | Date: 2026-12-28
-Source: [System requirements v1.0](https://github.com/amodpatil1/Indirumba/blob/ee89fdadb9229b2663cb1b61a990fc80bbb69299/docs/requirements.md)
+Version: 0.3 | Date: 2026-12-28
+Source: [System requirements v1.1](https://github.com/amodpatil1/Indirumba/blob/ca4d7307527b356f868adea101c2befde0149d9c/docs/requirements.md)
 Status: All tests NOT RUN. This plan is not evidence that the robot works.
 
 ## 1. Scope and strategy
 
 Verify a simulation-only, normal-sized indoor warehouse AMR that sweeps, vacuums and mops, navigates, schedules missions, docks, charges and reports inaccessible regions. Physical cleaning effectiveness and industrial safety certification are out of scope.
 
-Perform unit tests before integration tests and acceptance tests. Use the existing Open Robotics Warehouse model from Gazebo Fuel as the common simulation environment from the first robot spawn onward. Initial integration tests use a designated clear, level-floor area within that same warehouse; no separate empty simulation world is planned. Add scenario fixtures only after base robot and safety checks pass.
+Perform unit tests before integration tests and acceptance tests. Use the existing Open Robotics Warehouse model from Gazebo Fuel as the common simulation environment from the first robot spawn onward. Initial integration tests use valid configured starting poses and unobstructed motion scenarios directly within that same warehouse; no separate simulation world or dedicated testing area is required. Add scenario fixtures only after base robot and safety checks pass.
 
-**Environment decision (user-approved):** [Open Robotics Warehouse](https://app.gazebosim.org/OpenRobotics/fuel/models/Warehouse) is the baseline environment. Use the warehouse layout with Indirumba, not the Tugbot demo robot. Record the exact asset revision, license and collision geometry; verify Gazebo Fortress compatibility and load performance before formal acceptance. The precise local asset revision and adaptations remain TBD. This supersedes the earlier small-world test assumption in IR-FR-001 of the committed requirements v1.0; the GitHub requirement document remains unchanged pending approval of a corresponding revision.
+**Environment decision (user-approved):** [Open Robotics Warehouse](https://app.gazebosim.org/OpenRobotics/fuel/models/Warehouse) is the baseline environment. Use the warehouse layout with Indirumba, not the Tugbot demo robot. Record the exact asset revision, license and collision geometry; verify Gazebo Fortress compatibility and load performance before formal acceptance. The precise local asset revision and adaptations remain TBD. This environment decision is incorporated into requirements v1.1, including IR-FR-001.
 
 | Level | Purpose | Proposed mechanism |
 |---|---|---|
@@ -22,7 +22,7 @@ Perform unit tests before integration tests and acceptance tests. Use the existi
 ## 2. Test environments and common procedure
 
 - E0: Pure unit/controlled-clock tests; deterministic inputs, no simulator needed.
-- E1: Designated clear, level-floor test area inside the Open Robotics Warehouse; robot geometry, spawn, odometry, TF, clock, motion and stopping. Keep original warehouse boundaries and collision assets.
+- E1: Open Robotics Warehouse, with configured initial poses and unobstructed motion scenarios for robot geometry, spawn, odometry, TF, clock, motion and stopping. No dedicated area; keep original warehouse boundaries and collision assets.
 - E2: The same Open Robotics Warehouse baseline, using its aisles, racks, walls and available pallet/support geometry; add a prohibited region, reachable/unreachable targets and a marked virtual dock as needed.
 - E3: The same warehouse with controlled moving obstacle and blocked access or dock variants; version the additions.
 - E4: The same warehouse with seeded dirty cells, tool footprints, virtual fluid and low-battery scenarios.
@@ -39,7 +39,7 @@ All criteria below must be met in the defined scenario, not merely demonstrated 
 
 | ID / Level | Scenario and procedure | Expected result and independent evidence |
 |---|---|---|
-| AT-01 / Integration | E1: verify Warehouse model loads and has usable collision geometry; inspect robot candidate license, collision volumes, inertias, frame tree and wheel joints. Spawn within the designated warehouse test area at configured pose, hold stationary, command straight, reverse and turn motions. | Stable spawn; correct motion directions; no unintended contact or instability; true pose vs. odometry within agreed bound; clock/joint/frame logs and model inspection retained. |
+| AT-01 / Integration | E1: verify Warehouse model loads and has usable collision geometry; inspect robot candidate license, collision volumes, inertias, frame tree and wheel joints. Spawn directly in the warehouse at a configured valid pose, hold stationary, command straight, reverse and turn motions. | Stable spawn; correct motion directions; no unintended contact or instability; true pose vs. odometry within agreed bound; clock/joint/frame logs and model inspection retained. |
 | AT-02 / System | E2: start without an existing map of the Gazebo Warehouse; explore with the selected mapping workflow and simulated range data. Save, reload and compare map to independent fixture geometry. | Map is usable and safely represents observed obstacles/free space, reloads successfully; report unknown/unmapped regions, map resolution and observed map accuracy. No ground-truth map substitution. |
 | AT-03 / System | E2: load saved map; localize from several valid starting poses; run a defined route; remove or degrade localization data. | Pose error against independent truth stays within approved bounds during valid operation; navigation is inhibited when reliability is invalid; record translational/yaw error and state transitions. |
 | AT-04 / System | E2: choose reachable goals in open aisle, turn and around fixed rack; attempt an unreachable goal. | Each reachable goal meets position/yaw/time criteria without forbidden contact; unreachable request returns failure/blocked rather than success. Keep paths, truth and contact logs. |
@@ -85,7 +85,7 @@ Any TBD critical criterion prevents a final PASS for that criterion until it is 
 
 ## 5. Execution order and gates
 
-1. Base model: load the Open Robotics Warehouse first; AT-20 (initial build/launch), AT-01 (static), AT-21; validate contact recorder. Freeze geometry and validate initial motion inside the designated warehouse test area.
+1. Base model: load the Open Robotics Warehouse first; AT-20 (initial build/launch), AT-01 (static), AT-21; validate contact recorder. Freeze geometry and validate initial motion directly in the warehouse under configured conditions.
 2. Safety: AT-19, AT-17, AT-16 in open world; measure stopping reserve; then AT-05. Repeat mission-state portions of AT-17/19 after cleaning integration.
 3. Map/localize/navigate: AT-02, AT-03, AT-04 and relevant AT-05 scenarios.
 4. Coverage/cleaning: AT-06, AT-07, AT-08, AT-09, AT-10, AT-15.
