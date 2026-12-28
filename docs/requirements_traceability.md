@@ -1,12 +1,12 @@
 # Indirumba — Requirements Traceability Matrix (RTM)
 
-Version: 0.2 (review draft) | Date: 2026-12-28
-Source: [System requirements v1.0](https://github.com/amodpatil1/Indirumba/blob/ee89fdadb9229b2663cb1b61a990fc80bbb69299/docs/requirements.md)
-Companion: Indirumba verification and acceptance test plan (draft 0.2).
+Version: 0.3 | Date: 2026-12-28
+Source: [System requirements v1.1](https://github.com/amodpatil1/Indirumba/blob/ca4d7307527b356f868adea101c2befde0149d9c/docs/requirements.md)
+Companion: Indirumba verification and acceptance test plan (v0.3).
 
 This matrix maps requirements to intended ownership and acceptance tests in both directions. Module names are provisional, not implemented ROS 2 packages, and no test has been executed. Requirement statements are abbreviated; the source requirements remain authoritative.
 
-**Environment decision (user-approved):** The [Open Robotics Warehouse](https://app.gazebosim.org/OpenRobotics/fuel/models/Warehouse) is the baseline from the first simulation integration test. All simulator scenarios use this common warehouse and controlled variants; isolated motion checks occur in a designated warehouse test area. Pure unit tests do not require a simulator. Asset revision, license and compatibility must be verified. This replaces the earlier small-world assumption in IR-FR-001; the committed requirements source remains unchanged pending approval of a corresponding revision.
+**Environment decision (user-approved):** The [Open Robotics Warehouse](https://app.gazebosim.org/OpenRobotics/fuel/models/Warehouse) is the baseline from the first simulation integration test. All simulator scenarios use this common warehouse and controlled variants, with configured starting poses and motion conditions; there is no dedicated testing area or separate world. Pure unit tests do not require a simulator. Asset revision, license and compatibility must be verified. This environment decision is incorporated into requirements v1.1, including IR-FR-001.
 
 ## Functional requirements
 
