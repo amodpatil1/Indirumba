@@ -7,9 +7,12 @@ from ament_index_python.packages import (
 from launch import LaunchDescription
 from launch.actions import (
     ExecuteProcess,
-    SetEnvironmentVariable
+    SetEnvironmentVariable,
+    DeclareLaunchArgument
 )
 
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
 
@@ -52,6 +55,12 @@ def generate_launch_description():
         name='IGN_PARTITION',
         value='indirumba_debug'
     )
+    
+    teleop_argument = DeclareLaunchArgument(
+        'teleop',
+        default_value='true',
+        description='Enable keyboard teleoperation'
+    )
 
     # Start Gazebo
     gazebo = ExecuteProcess(
@@ -64,9 +73,63 @@ def generate_launch_description():
         ],
         output='screen'
     )
+    
+    bridge = ExecuteProcess(
+        cmd=['ros2',
+             'run',
+             'ros_gz_bridge',
+             'parameter_bridge',
+             
+             '/model/indirumba/cmd_vel'
+            '@geometry_msgs/msg/Twist'
+            ']ignition.msgs.Twist',
+
+            '/model/indirumba/odometry'
+            '@nav_msgs/msg/Odometry'
+            '[ignition.msgs.Odometry',
+
+            '--ros-args',
+
+            '-r',
+            '/model/indirumba/cmd_vel:=/cmd_vel',
+
+            '-r',
+            '/model/indirumba/odometry:=/wheel/odometry'
+        ],
+        output='screen'
+    )
+    
+    teleop = ExecuteProcess(
+        cmd=[
+            'xterm',
+            '-T',
+            'Indirumba Teleoperation',
+            '-e',
+            
+            'ros2',
+            'run',
+            'teleop_twist_keyboard',
+            'teleop_twist_keyboard',
+            '--ros-args',
+
+            '-p',
+            'speed:=0.2',
+
+            '-p',
+            'turn:=0.3'
+        ],
+        condition=IfCondition(
+            LaunchConfiguration('teleop')
+        ),
+        output='screen'
+    )
+
 
     return LaunchDescription([
+        teleop_argument,
         gazebo_resources,
         gazebo_partition,
-        gazebo
+        gazebo,
+        bridge,
+        teleop
     ])

@@ -1,0 +1,4 @@
+Invoking command in '/home/amod/Indirumba/build/indirumba_simulation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /home/amod/.local/bin/cmake --build /home/amod/Indirumba/build/indirumba_simulation -- -j12 -l12
+Invoked command in '/home/amod/Indirumba/build/indirumba_simulation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /home/amod/.local/bin/cmake --build /home/amod/Indirumba/build/indirumba_simulation -- -j12 -l12
+Invoking command in '/home/amod/Indirumba/build/indirumba_simulation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /home/amod/.local/bin/cmake --install /home/amod/Indirumba/build/indirumba_simulation
+Invoked command in '/home/amod/Indirumba/build/indirumba_simulation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /home/amod/.local/bin/cmake --install /home/amod/Indirumba/build/indirumba_simulation
