@@ -1,0 +1,78 @@
+[0.023s] Invoking command in '/home/amod/Indirumba/build/indirumba_simulation': CMAKE_PREFIX_PATH=/opt/ros/humble /home/amod/.local/bin/cmake /home/amod/Indirumba/src/indirumba_simulation -DCMAKE_INSTALL_PREFIX=/home/amod/Indirumba/install/indirumba_simulation
+[0.177s] [33mCMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+[0.178s]   Compatibility with CMake < 3.10 will be removed from a future version of
+[0.178s]   CMake.
+[0.178s] 
+[0.179s]   Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[0.179s]   to tell CMake that the project requires at least <min> but has been updated
+[0.179s]   to work with policies introduced by <max> or earlier.
+[0.179s] This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[0.179s] to suppress it.
+[0.179s] [0m
+[0.188s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.703s] -- Configuring done (0.5s)
+[0.706s] -- Generating done (0.0s)
+[0.708s] -- Build files have been written to: /home/amod/Indirumba/build/indirumba_simulation
+[0.712s] Invoked command in '/home/amod/Indirumba/build/indirumba_simulation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /home/amod/.local/bin/cmake /home/amod/Indirumba/src/indirumba_simulation -DCMAKE_INSTALL_PREFIX=/home/amod/Indirumba/install/indirumba_simulation
+[0.713s] Invoking command in '/home/amod/Indirumba/build/indirumba_simulation': CMAKE_PREFIX_PATH=/opt/ros/humble /home/amod/.local/bin/cmake --build /home/amod/Indirumba/build/indirumba_simulation -- -j12 -l12
+[0.807s] Invoked command in '/home/amod/Indirumba/build/indirumba_simulation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /home/amod/.local/bin/cmake --build /home/amod/Indirumba/build/indirumba_simulation -- -j12 -l12
+[0.891s] Invoking command in '/home/amod/Indirumba/build/indirumba_simulation': CMAKE_PREFIX_PATH=/opt/ros/humble /home/amod/.local/bin/cmake --install /home/amod/Indirumba/build/indirumba_simulation
+[0.964s] -- Install configuration: ""
+[0.964s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/launch
+[0.964s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/launch/simulation.launch.py
+[0.964s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models
+[0.964s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse
+[0.965s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/thumbnails
+[0.965s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/thumbnails/4.png
+[0.969s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/thumbnails/2.png
+[0.972s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/thumbnails/3.png
+[0.976s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/thumbnails/1.png
+[0.979s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes
+[0.979s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/warehouse.dae
+[0.980s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/Terrazzo005_1K_Color.jpg
+[0.983s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/warehouse_colision.stl
+[0.984s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/ground.png
+[0.984s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/Tape001_1K_Color.png
+[0.985s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/Asphalt010_1K_Color.jpg
+[0.986s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/meshes/Rough_Square_Concrete_Block.jpg
+[0.987s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/model.sdf
+[0.987s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/Warehouse/model.config
+[0.987s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2
+[0.987s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/thumbnails
+[0.987s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/thumbnails/5.png
+[0.987s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/thumbnails/4.png
+[0.988s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/thumbnails/2.png
+[0.988s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/thumbnails/3.png
+[0.988s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/thumbnails/1.png
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2_Col.obj
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2_Wheel.obj
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2.mtl
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2_Wheel.mtl
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2.obj
+[0.989s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2_Diffuse.png
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/meshes/CleanerBot2_Col.mtl
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/model.sdf
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/models/CleanerBot2/model.config
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/worlds
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/worlds/warehouse_indirumba.sdf
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/worlds/warehouse_populated.sdf
+[0.990s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/worlds/warehouse.sdf
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/worlds/warehouse_gui_test.sdf
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/worlds/warehouse_populated_fixed.sdf
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/ament_index/resource_index/package_run_dependencies/indirumba_simulation
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/ament_index/resource_index/parent_prefix_path/indirumba_simulation
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/environment/ament_prefix_path.sh
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/environment/ament_prefix_path.dsv
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/environment/path.sh
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/environment/path.dsv
+[0.991s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/local_setup.bash
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/local_setup.sh
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/local_setup.zsh
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/local_setup.dsv
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/package.dsv
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/ament_index/resource_index/packages/indirumba_simulation
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/cmake/indirumba_simulationConfig.cmake
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/cmake/indirumba_simulationConfig-version.cmake
+[0.992s] -- Installing: /home/amod/Indirumba/install/indirumba_simulation/share/indirumba_simulation/package.xml
+[0.993s] Invoked command in '/home/amod/Indirumba/build/indirumba_simulation' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /home/amod/.local/bin/cmake --install /home/amod/Indirumba/build/indirumba_simulation

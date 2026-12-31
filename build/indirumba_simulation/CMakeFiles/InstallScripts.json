@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/amod/Indirumba/build/indirumba_simulation/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

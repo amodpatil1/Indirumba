@@ -1,0 +1,9 @@
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/uninstall.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/indirumba_simulation_uninstall.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/test.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/edit_cache.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/rebuild_cache.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/list_install_components.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/install.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/install/local.dir
+/home/amod/Indirumba/build/indirumba_simulation/CMakeFiles/install/strip.dir

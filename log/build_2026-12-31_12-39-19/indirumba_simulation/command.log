@@ -1,0 +1,2 @@
+Invoking command in '/home/amod/Indirumba/build/indirumba_simulation': /home/amod/.local/bin/cmake /home/amod/Indirumba/src/indirumba_simulation -DCMAKE_INSTALL_PREFIX=/home/amod/Indirumba/install/indirumba_simulation
+Invoked command in '/home/amod/Indirumba/build/indirumba_simulation' returned '1': /home/amod/.local/bin/cmake /home/amod/Indirumba/src/indirumba_simulation -DCMAKE_INSTALL_PREFIX=/home/amod/Indirumba/install/indirumba_simulation
